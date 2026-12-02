@@ -91,19 +91,19 @@ async function upload(blob: Blob) {
 
 ## Common tasks
 
-| Task                                   | How                                                                                                                                                                       |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Show a document without editing        | `editable: false`. The toolbar then rotates the display only.                                                                                                             |
-| Fix the proportions of known documents | `aspectRatio: 210 / 297` for A4. Straighten gives its result that shape, unless the user chooses a paper size on its panel.                                               |
-| Choose the format of the result        | `output: { type: 'image/jpeg', quality: 0.9 }`                                                                                                                            |
-| Limit the size of the result           | `maxOutputSize: 2000`, the longest side in pixels                                                                                                                         |
-| Offer only some tools                  | `tools: ['crop', 'perspective', 'rotate']`                                                                                                                                |
-| Build your own controls                | `toolbar: false`, then call the methods, such as `edit()` and `apply()`. While a tool is open, show `getState().hint` and disable your Done while `canConfirm` is `false` |
-| Let the user save the image            | `download: true`. The `download` event can save it another way.                                                                                                           |
-| Translate the interface                | `labels: { ... }`, a partial object of texts                                                                                                                              |
-| Bring back the original after an edit  | `reload()`                                                                                                                                                                |
-| Keep editing the same photo after Apply | `keepSession: true`. Edit resumes the edits and Undo and Redo still work; the exported file is still the full-resolution result.                                        |
-| Let the wheel scroll a long page       | `wheelZoom: false`                                                                                                                                                        |
+| Task                                    | How                                                                                                                                                                       |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Show a document without editing         | `editable: false`. The toolbar then rotates the display only.                                                                                                             |
+| Fix the proportions of known documents  | `aspectRatio: 210 / 297` for A4. Straighten gives its result that shape, unless the user chooses a paper size on its panel.                                               |
+| Choose the format of the result         | `output: { type: 'image/jpeg', quality: 0.9 }`                                                                                                                            |
+| Limit the size of the result            | `maxOutputSize: 2000`, the longest side in pixels                                                                                                                         |
+| Offer only some tools                   | `tools: ['crop', 'perspective', 'rotate']`                                                                                                                                |
+| Build your own controls                 | `toolbar: false`, then call the methods, such as `edit()` and `apply()`. While a tool is open, show `getState().hint` and disable your Done while `canConfirm` is `false` |
+| Let the user save the image             | `download: true`. The `download` event can save it another way.                                                                                                           |
+| Translate the interface                 | `labels: { ... }`, a partial object of texts                                                                                                                              |
+| Bring back the original after an edit   | `reload()`                                                                                                                                                                |
+| Keep editing the same photo after Apply | `keepSession: true`. Edit resumes the edits and Undo and Redo still work; the exported file is still the full-resolution result.                                          |
+| Let the wheel scroll a long page        | `wheelZoom: false`                                                                                                                                                        |
 
 The tool ids are `'crop'`, `'perspective'` (Straighten, which finds the document as it opens and places the corners on it, and whose paper size the user picks on its panel and `setPaper({ size })` sets while it is open), `'rotate'`, `'flip'`, `'adjust'`, `'finish'` (Clean up) and `'redact'` (Redact, which covers an area that the user draws with a drag, in black or white, chosen with `setRedaction({ color })`). `tools` only chooses the buttons of the edit bar: the methods work with every tool.
 
