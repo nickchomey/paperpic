@@ -42,6 +42,13 @@ Décrit l’image pour les lecteurs d’écran. Sans `alt`, les lecteurs d’éc
 
 Indique si l’utilisateur peut modifier l’image. Avec `false`, c’est une visionneuse en lecture seule, et sa barre d’outils ajoute des boutons pour faire pivoter l’image. Cette rotation ne change que l’affichage. Changer cette option pendant la modification abandonne les changements.
 
+### `keepSession`
+
+- **Type :** `boolean`
+- **Valeur par défaut :** `false`
+
+Si Appliquer conserve la session de modification. Par défaut, Appliquer termine la session : le résultat remplace l’image affichée et l’historique est vidé. Avec `true`, l’image source, la liste des opérations et l’aperçu sont conservés : un nouveau clic sur Modifier reprend les mêmes modifications, avec Annuler la dernière action et Rétablir intacts. Le fichier exporté reste le résultat en pleine résolution. Jusqu’à la modification suivante, la vue affiche l’aperçu. La barre d’outils est actualisée après un Appliquer conservé, et la vue ajuste à nouveau l’image source à la fin de la session. [Modification](../guide/editing#apply) explique le déroulement.
+
 ### `toolbar`
 
 - **Type :** `boolean`

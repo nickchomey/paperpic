@@ -42,6 +42,13 @@ Descreve a imagem para leitores de tela. Sem `alt`, os leitores de tela ignoram 
 
 Se o usuário pode editar a imagem. Com `false`, é um visualizador somente leitura, e a barra de ferramentas ganha botões para girar a imagem. Esse giro muda só a exibição. Mudar esta opção durante a edição descarta as alterações.
 
+### `keepSession`
+
+- **Tipo:** `boolean`
+- **Padrão:** `false`
+
+Se Aplicar mantém a sessão de edição. Por padrão, Aplicar encerra a sessão: o resultado substitui a imagem exibida e o histórico é esvaziado. Com `true`, a imagem original, a lista de operações e a visualização prévia são mantidas, então ao pressionar Editar novamente as mesmas edições são retomadas, com Desfazer e Refazer intactos. O arquivo exportado continua sendo o resultado em resolução completa. Até a próxima edição, a visão mostra a prévia. A barra de ferramentas é atualizada depois de um Aplicar mantido, e a visão ajusta a imagem original novamente quando a sessão termina. [Edição](../guide/editing#apply) explica o fluxo.
+
 ### `toolbar`
 
 - **Tipo:** `boolean`

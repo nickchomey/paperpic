@@ -75,11 +75,13 @@ Recadrer, Redresser, Masquer, Ajuster et Nettoyer ouvrent un panneau à la place
 
 Dans un panneau, l’image apparaît telle que sera le résultat, Nettoyer compris. Redresser fait exception : il montre la photo sans le noir et blanc, pour que les bords du papier restent visibles.
 
-## Aperçu et résultat
+## Aperçu et résultat {#apply}
 
 Pendant la modification, la visionneuse montre un aperçu des changements sur une copie de l’image d’environ 2 mégapixels, pour rester rapide avec de grandes photos. En zoomant, l’aperçu paraît plus doux que le résultat. L’application des modifications calcule tous les changements en pleine résolution, ou à [`maxOutputSize`](../reference/options#maxoutputsize), dans un Web Worker.
 
 Une fois lancée, l’application des modifications ne peut pas être interrompue. Elle bloque les commandes et affiche un message pendant son exécution. Ensuite, le résultat remplace l’image affichée, l’historique se vide et la visionneuse revient au mode d’affichage. En cas d’échec, la modification reste ouverte pour que l’utilisateur puisse réessayer.
+
+Par défaut, Appliquer met fin à la session de modification. Avec [`keepSession: true`](../reference/options#keepsession), la session survit : l’image source, la liste des opérations et l’aperçu sont conservés, et un nouveau clic sur Modifier reprend les mêmes modifications avec Annuler la dernière action et Rétablir intacts. Le `blob` exporté reste le résultat en pleine résolution. Jusqu’à la modification suivante, la vue affiche l’aperçu plutôt que le résultat. La barre d’outils est actualisée après l’application conservée pour correspondre au mode d’affichage, et la vue ajuste à nouveau l’image source à la fin de la session. Cela convient à un flux de relecture où chaque application envoie un résultat à l’application et où l’utilisateur veut affiner la même photo ensuite. Une application ultérieure part des modifications de la session, et non d’une nouvelle image.
 
 ## Ce que reçoit votre code
 
@@ -125,7 +127,7 @@ pic.on('error', ({ error }) => console.error(error))
 - Un nouveau `src`, ou [`reload()`](../reference/methods#reload), pendant la modification.
 - Un changement d’`editable` pendant la modification.
 
-Après l’application des modifications, passer le même `src` une nouvelle fois ne fait rien, donc le résultat reste affiché. [`reload()`](../reference/methods#reload) ramène l’original.
+Après l’application des modifications, passer le même `src` une nouvelle fois ne fait rien, donc le résultat reste affiché. [`reload()`](../reference/methods#reload) ramène l’original et met fin à une session conservée avec `keepSession`.
 
 ## Clavier
 

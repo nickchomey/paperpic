@@ -42,6 +42,13 @@ Beschreibt das Bild für Screenreader. Ohne `alt` überspringen Screenreader das
 
 Ob der Nutzer das Bild bearbeiten kann. Mit `false` ist es ein schreibgeschützter Viewer, und seine Werkzeugleiste bekommt Schaltflächen zum Drehen des Bildes. Diese Drehung ändert nur die Anzeige. Eine Änderung dieser Option während der Bearbeitung verwirft die Änderungen.
 
+### `keepSession`
+
+- **Typ:** `boolean`
+- **Standard:** `false`
+
+Ob Übernehmen die Bearbeitungssitzung behält. Standardmäßig beendet Übernehmen die Sitzung: Das Ergebnis ersetzt das angezeigte Bild, und der Verlauf wird geleert. Mit `true` bleiben Quellbild, Operationsliste und Vorschau erhalten. Ein erneutes Druck auf Bearbeiten setzt dieselben Änderungen mit Rückgängig und Wiederholen fort. Die gespeicherte Datei ist weiterhin das Ergebnis in voller Auflösung. Bis zur nächsten Änderung zeigt die Ansicht die Vorschau. Die Werkzeugleiste wird nach einem behaltenen Übernehmen aktualisiert, und die Ansicht passt das Quellbild an, wenn die Sitzung endet. [Bearbeitung](../guide/editing#apply) erklärt den Ablauf.
+
 ### `toolbar`
 
 - **Typ:** `boolean`

@@ -75,11 +75,13 @@ Ritaglia, Raddrizza, Copri, Regola e Pulisci aprono un pannello al posto degli s
 
 Dentro un pannello, l’immagine appare come sarà il risultato, Pulisci compreso. Raddrizza è l’eccezione: mostra la foto senza il bianco e nero, così i bordi della carta restano visibili.
 
-## Anteprima e risultato
+## Anteprima e risultato {#apply}
 
 Durante la modifica, il visualizzatore mostra l’anteprima dei cambiamenti su una copia dell’immagine di circa 2 megapixel, così resta veloce con foto grandi. Con molto zoom, l’anteprima sembra più morbida del risultato. Quando si applicano le modifiche, ogni cambiamento viene calcolato alla risoluzione piena, o a [`maxOutputSize`](../reference/options#maxoutputsize), in un Web Worker.
 
 Una volta avviata, l’applicazione delle modifiche non si può interrompere. Blocca i controlli e mostra un messaggio mentre è in corso. Poi il risultato sostituisce l’immagine visualizzata, la cronologia si svuota e il visualizzatore torna alla modalità di visualizzazione. Se fallisce, la modifica resta aperta, così l’utente può riprovare.
+
+Per impostazione predefinita, Applica termina la sessione di modifica. Con [`keepSession: true`](../reference/options#keepsession), la sessione sopravvive: l’immagine originale, l’elenco delle operazioni e l’anteprima restano, così premendo di nuovo Modifica riprendono le stesse modifiche con Annulla l’ultima azione e Ripeti intatti. Il `blob` esportato è ancora il risultato a piena risoluzione. Fino alla modifica successiva, la vista mostra l’anteprima invece del risultato. La barra degli strumenti si aggiorna dopo un Applica conservato, così corrisponde alla modalità di visualizzazione, e la vista adatta di nuovo l’immagine originale quando la sessione termina. È utile in un flusso di revisione in cui ogni Applica invia un risultato all’app e l’utente vuole rifinire la stessa foto in seguito. Un Applica successivo parte dalle modifiche della sessione, non da una nuova immagine.
 
 ## Cosa riceve il tuo codice
 
@@ -125,7 +127,7 @@ pic.on('error', ({ error }) => console.error(error))
 - Un nuovo `src`, o [`reload()`](../reference/methods#reload), durante la modifica.
 - Un cambio di `editable` durante la modifica.
 
-Dopo aver applicato le modifiche, passare di nuovo lo stesso `src` non fa nulla, quindi il risultato resta visualizzato. [`reload()`](../reference/methods#reload) riporta l’originale.
+Dopo aver applicato le modifiche, passare di nuovo lo stesso `src` non fa nulla, quindi il risultato resta visualizzato. [`reload()`](../reference/methods#reload) riporta l’originale e termina una sessione conservata con `keepSession`.
 
 ## Tastiera
 

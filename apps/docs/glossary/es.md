@@ -37,6 +37,7 @@ Use these words in the Spanish docs, so that each idea has one name on every pag
 | ruler, the slider of Adjust and Clean up      | regla                 |
 | sample image                                  | imagen de ejemplo     |
 | screen reader                                 | lector de pantalla    |
+| session, the edits kept after Apply           | sesión                |
 | scroll, the page                              | hacer scroll          |
 | softness, of the cleaned edges                | suavidad              |
 | source image                                  | imagen original       |

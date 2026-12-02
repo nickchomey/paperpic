@@ -75,11 +75,13 @@ Zuschneiden, Begradigen, Abdecken, Anpassen und Bereinigen öffnen ein Bedienfel
 
 In einem Bedienfeld sieht das Bild so aus, wie das Ergebnis wird, mit Bereinigen. Begradigen ist die Ausnahme: Es zeigt das Foto ohne Schwarzweiß, damit die Ränder des Papiers sichtbar bleiben.
 
-## Vorschau und Übernehmen
+## Vorschau und Übernehmen {#apply}
 
 Während der Bearbeitung zeigt der Viewer die Änderungen als Vorschau auf einer Kopie des Bildes mit etwa 2 Megapixeln, damit er auch bei großen Fotos schnell bleibt. Stark vergrößert wirkt die Vorschau weicher als das Ergebnis. Beim Übernehmen wird jede Änderung in voller Auflösung oder in [`maxOutputSize`](../reference/options#maxoutputsize) berechnet, in einem Web Worker.
 
 Das Übernehmen lässt sich nicht unterbrechen. Es sperrt die Bedienelemente und zeigt eine Meldung, solange es läuft. Danach ersetzt das Ergebnis das angezeigte Bild, der Verlauf leert sich, und der Viewer kehrt in den Ansichtsmodus zurück. Schlägt es fehl, bleibt die Bearbeitung offen, damit der Nutzer es erneut versuchen kann.
+
+Standardmäßig beendet Übernehmen die Bearbeitungssitzung. Mit [`keepSession: true`](../reference/options#keepsession) bleibt sie erhalten: Quellbild, Operationsliste und Vorschau bleiben, und ein erneuter Druck auf Bearbeiten setzt dieselben Änderungen mit Rückgängig und Wiederholen fort. Das ausgegebene `blob` ist weiterhin das Ergebnis in voller Auflösung. Bis zur nächsten Änderung zeigt die Ansicht die Vorschau statt des Ergebnisses. Die Werkzeugleiste wird nach dem behaltenen Übernehmen aktualisiert, damit sie zum Ansichtsmodus passt, und die Ansicht passt das Quellbild an, wenn die Sitzung endet. Das eignet sich für einen Prüfungsablauf, in dem jedes Übernehmen ein Ergebnis an die App sendet und der Nutzer dasselbe Foto danach noch verfeinern will. Ein späteres Übernehmen beginnt mit den Änderungen dieser Sitzung, nicht mit einem neuen Bild.
 
 ## Was dein Code erhält
 
@@ -125,7 +127,7 @@ pic.on('error', ({ error }) => console.error(error))
 - Ein neuer `src`, oder [`reload()`](../reference/methods#reload), während der Bearbeitung.
 - Eine Änderung von `editable` während der Bearbeitung.
 
-Nach dem Übernehmen bewirkt derselbe `src` ein zweites Mal nichts, das Ergebnis bleibt also sichtbar. [`reload()`](../reference/methods#reload) holt das Original zurück.
+Nach dem Übernehmen bewirkt derselbe `src` ein zweites Mal nichts, das Ergebnis bleibt also sichtbar. [`reload()`](../reference/methods#reload) holt das Original zurück und beendet eine mit `keepSession` behaltene Sitzung.
 
 ## Tastatur
 
