@@ -47,7 +47,7 @@ Se l’utente può modificare l’immagine. Con `false` è un visualizzatore di 
 - **Tipo:** `boolean`
 - **Valore predefinito:** `false`
 
-Se Applica conserva la sessione di modifica. Per impostazione predefinita, Applica termina la sessione: il risultato sostituisce l’immagine mostrata e la cronologia viene svuotata. Con `true`, l’immagine originale, l’elenco delle operazioni e l’anteprima restano, così premendo di nuovo Modifica riprendono le stesse modifiche, con Annulla l’ultima azione e Ripeti intatti. Il file esportato è ancora il risultato a piena risoluzione. Fino alla modifica successiva, la vista mostra l’anteprima. La barra degli strumenti si aggiorna dopo un Applica conservato, e la vista adatta di nuovo l’immagine originale quando la sessione termina. [Modifica](../guide/editing#apply) spiega il flusso.
+Imposta `keepSession: true` per modificare di nuovo la foto dopo Applica: Modifica riprende le stesse modifiche con Annulla l’ultima azione e Ripeti invece di ricominciare, e il `blob` esportato è ancora il risultato a piena risoluzione. Il valore `false` termina la sessione dopo Applica. [Modifica](../guide/editing#apply) spiega il flusso.
 
 ### `toolbar`
 

@@ -81,7 +81,7 @@ While editing, the viewer previews the edits on a copy of the image of about 2 m
 
 Apply cannot be interrupted. It blocks the controls and shows a message while it runs. Then the result replaces the image on display, the history empties, and the viewer goes back to the view mode. If Apply fails, the edit stays open, so the user can try again.
 
-By default, Apply ends the edit session. With [`keepSession: true`](../reference/options#keepsession), the session survives: the base image, the operation list and the preview stay, and pressing Edit again resumes the same edits with Undo and Redo intact. The exported `blob` is still the full-resolution result. Until the next edit, the view shows the preview rather than the result. The toolbar refreshes after the kept Apply so it matches the view mode, and the view re-fits the base image when the session ends. This suits a review flow where each Apply sends a result to an app, and the user may want to refine the same photo afterwards. A later Apply starts from the edits already in the session, not from a new image.
+Set [`keepSession: true`](../reference/options#keepsession) to edit the photo again after Apply: Edit resumes the same edits with Undo and Redo instead of starting over, and the exported `blob` is still the full-resolution result. The default `false` ends the session after Apply, and a kept later Apply starts from the edits already in the session.
 
 ## What your code receives
 

@@ -47,7 +47,7 @@ Si el usuario puede editar la imagen. Con `false` es un visor de solo lectura, y
 - **Tipo:** `boolean`
 - **Valor por defecto:** `false`
 
-Si Aplicar conserva la sesión de edición. Por defecto, Aplicar termina la sesión: el resultado reemplaza la imagen mostrada y el historial se vacía. Con `true`, se conservan la imagen original, la lista de operaciones y la vista previa, así que al pulsar Editar de nuevo se reanudan las mismas ediciones, con Deshacer y Rehacer intactos. El archivo exportado sigue siendo el resultado a resolución completa. Hasta la siguiente edición, la vista muestra la vista previa. La barra de herramientas se actualiza después de un Aplicar conservado, y la vista ajusta la imagen original cuando termina la sesión. [Edición](../guide/editing#apply) explica el flujo.
+Establece `keepSession: true` para volver a editar la foto después de Aplicar: Editar reanuda las mismas ediciones con Deshacer y Rehacer en lugar de empezar de nuevo, y el `blob` exportado sigue siendo el resultado a resolución completa. El valor `false` termina la sesión después de Aplicar. [Edición](../guide/editing#apply) explica el flujo.
 
 ### `toolbar`
 

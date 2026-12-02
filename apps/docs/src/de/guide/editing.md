@@ -81,7 +81,7 @@ Während der Bearbeitung zeigt der Viewer die Änderungen als Vorschau auf einer
 
 Das Übernehmen lässt sich nicht unterbrechen. Es sperrt die Bedienelemente und zeigt eine Meldung, solange es läuft. Danach ersetzt das Ergebnis das angezeigte Bild, der Verlauf leert sich, und der Viewer kehrt in den Ansichtsmodus zurück. Schlägt es fehl, bleibt die Bearbeitung offen, damit der Nutzer es erneut versuchen kann.
 
-Standardmäßig beendet Übernehmen die Bearbeitungssitzung. Mit [`keepSession: true`](../reference/options#keepsession) bleibt sie erhalten: Quellbild, Operationsliste und Vorschau bleiben, und ein erneuter Druck auf Bearbeiten setzt dieselben Änderungen mit Rückgängig und Wiederholen fort. Das ausgegebene `blob` ist weiterhin das Ergebnis in voller Auflösung. Bis zur nächsten Änderung zeigt die Ansicht die Vorschau statt des Ergebnisses. Die Werkzeugleiste wird nach dem behaltenen Übernehmen aktualisiert, damit sie zum Ansichtsmodus passt, und die Ansicht passt das Quellbild an, wenn die Sitzung endet. Das eignet sich für einen Prüfungsablauf, in dem jedes Übernehmen ein Ergebnis an die App sendet und der Nutzer dasselbe Foto danach noch verfeinern will. Ein späteres Übernehmen beginnt mit den Änderungen dieser Sitzung, nicht mit einem neuen Bild.
+Setze [`keepSession: true`](../reference/options#keepsession), um das Foto nach dem Übernehmen erneut zu bearbeiten: Bearbeiten setzt dieselben Änderungen mit Rückgängig und Wiederholen fort, statt von vorn zu beginnen, und das ausgegebene `blob` ist weiterhin das Ergebnis in voller Auflösung. Der Standardwert `false` beendet die Sitzung nach dem Übernehmen, und ein späteres Übernehmen beginnt mit den Änderungen der Sitzung.
 
 ## Was dein Code erhält
 

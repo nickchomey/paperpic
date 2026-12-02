@@ -47,7 +47,7 @@ Whether the user can edit the image. With `false`, it is a read-only viewer, and
 - **Type:** `boolean`
 - **Default:** `false`
 
-Whether Apply keeps the edit session. By default, Apply ends the session: the result replaces the image on display and the history empties. With `true`, the base image, the operation list and the preview stay, so pressing Edit again resumes the same edits, with Undo and Redo intact. The exported file is still the full-resolution result. Until the next edit, the view keeps showing the preview. The toolbar refreshes after a kept Apply, and the view re-fits the base image when the session ends. [Editing](../guide/editing#apply) explains the flow.
+Set `keepSession: true` to edit the photo again after Apply: Edit resumes the same edits with Undo and Redo instead of starting over, and the exported `blob` is still the full-resolution result. The default `false` ends the session after Apply. [Editing](../guide/editing#apply) explains the flow.
 
 ### `toolbar`
 

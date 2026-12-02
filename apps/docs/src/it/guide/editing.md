@@ -81,7 +81,7 @@ Durante la modifica, il visualizzatore mostra l’anteprima dei cambiamenti su u
 
 Una volta avviata, l’applicazione delle modifiche non si può interrompere. Blocca i controlli e mostra un messaggio mentre è in corso. Poi il risultato sostituisce l’immagine visualizzata, la cronologia si svuota e il visualizzatore torna alla modalità di visualizzazione. Se fallisce, la modifica resta aperta, così l’utente può riprovare.
 
-Per impostazione predefinita, Applica termina la sessione di modifica. Con [`keepSession: true`](../reference/options#keepsession), la sessione sopravvive: l’immagine originale, l’elenco delle operazioni e l’anteprima restano, così premendo di nuovo Modifica riprendono le stesse modifiche con Annulla l’ultima azione e Ripeti intatti. Il `blob` esportato è ancora il risultato a piena risoluzione. Fino alla modifica successiva, la vista mostra l’anteprima invece del risultato. La barra degli strumenti si aggiorna dopo un Applica conservato, così corrisponde alla modalità di visualizzazione, e la vista adatta di nuovo l’immagine originale quando la sessione termina. È utile in un flusso di revisione in cui ogni Applica invia un risultato all’app e l’utente vuole rifinire la stessa foto in seguito. Un Applica successivo parte dalle modifiche della sessione, non da una nuova immagine.
+Imposta [`keepSession: true`](../reference/options#keepsession) per modificare di nuovo la foto dopo Applica: Modifica riprende le stesse modifiche con Annulla l’ultima azione e Ripeti invece di ricominciare, e il `blob` esportato è ancora il risultato a piena risoluzione. Il valore `false` termina la sessione dopo Applica, e un Applica successivo parte dalle modifiche della sessione.
 
 ## Cosa riceve il tuo codice
 

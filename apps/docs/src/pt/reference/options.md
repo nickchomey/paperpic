@@ -47,7 +47,7 @@ Se o usuário pode editar a imagem. Com `false`, é um visualizador somente leit
 - **Tipo:** `boolean`
 - **Padrão:** `false`
 
-Se Aplicar mantém a sessão de edição. Por padrão, Aplicar encerra a sessão: o resultado substitui a imagem exibida e o histórico é esvaziado. Com `true`, a imagem original, a lista de operações e a visualização prévia são mantidas, então ao pressionar Editar novamente as mesmas edições são retomadas, com Desfazer e Refazer intactos. O arquivo exportado continua sendo o resultado em resolução completa. Até a próxima edição, a visão mostra a prévia. A barra de ferramentas é atualizada depois de um Aplicar mantido, e a visão ajusta a imagem original novamente quando a sessão termina. [Edição](../guide/editing#apply) explica o fluxo.
+Defina `keepSession: true` para editar a foto novamente depois de Aplicar: Editar retoma as mesmas edições com Desfazer e Refazer em vez de começar de novo, e o `blob` exportado continua sendo o resultado em resolução completa. O padrão `false` encerra a sessão depois de Aplicar. [Edição](../guide/editing#apply) explica o fluxo.
 
 ### `toolbar`
 

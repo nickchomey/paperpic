@@ -47,7 +47,7 @@ Indique si l’utilisateur peut modifier l’image. Avec `false`, c’est une vi
 - **Type :** `boolean`
 - **Valeur par défaut :** `false`
 
-Si Appliquer conserve la session de modification. Par défaut, Appliquer termine la session : le résultat remplace l’image affichée et l’historique est vidé. Avec `true`, l’image source, la liste des opérations et l’aperçu sont conservés : un nouveau clic sur Modifier reprend les mêmes modifications, avec Annuler la dernière action et Rétablir intacts. Le fichier exporté reste le résultat en pleine résolution. Jusqu’à la modification suivante, la vue affiche l’aperçu. La barre d’outils est actualisée après un Appliquer conservé, et la vue ajuste à nouveau l’image source à la fin de la session. [Modification](../guide/editing#apply) explique le déroulement.
+Définissez `keepSession: true` pour modifier à nouveau la photo après Appliquer : Modifier reprend les mêmes modifications avec Annuler la dernière action et Rétablir au lieu de repartir de zéro, et le `blob` exporté reste le résultat en pleine résolution. La valeur `false` termine la session après Appliquer. [Modification](../guide/editing#apply) explique le déroulement.
 
 ### `toolbar`
 

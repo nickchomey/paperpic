@@ -81,7 +81,7 @@ Durante la edición, el visor muestra los cambios sobre una copia de la imagen d
 
 Una vez empezado, el proceso no se puede interrumpir: bloquea los controles y muestra un mensaje mientras dura. Después, el resultado sustituye a la imagen en pantalla, el historial se vacía y el visor vuelve al modo de visualización. Si falla, la edición sigue abierta para que el usuario pueda volver a intentarlo.
 
-Por defecto, Aplicar termina la sesión de edición. Con [`keepSession: true`](../reference/options#keepsession), la sesión sobrevive: se conservan la imagen original, la lista de operaciones y la vista previa, y al pulsar Editar de nuevo se reanudan las mismas ediciones con Deshacer y Rehacer intactos. El `blob` exportado sigue siendo el resultado a resolución completa. Hasta la siguiente edición, la vista muestra la vista previa en lugar del resultado. La barra de herramientas se actualiza después del Aplicar conservado para que coincida con el modo de visualización, y la vista vuelve a ajustar la imagen original cuando termina la sesión. Conviene en un flujo de revisión en el que cada Aplicar envía un resultado a la app y el usuario quiere afinar la misma foto después. Un Aplicar posterior parte de las ediciones de la sesión, no de una imagen nueva.
+Establece [`keepSession: true`](../reference/options#keepsession) para volver a editar la foto después de Aplicar: Editar reanuda las mismas ediciones con Deshacer y Rehacer en lugar de empezar de nuevo, y el `blob` exportado sigue siendo el resultado a resolución completa. El valor `false` termina la sesión después de Aplicar, y un Aplicar posterior parte de las ediciones de la sesión.
 
 ## Qué recibe tu código
 

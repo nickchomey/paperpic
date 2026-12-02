@@ -81,7 +81,7 @@ Pendant la modification, la visionneuse montre un aperçu des changements sur un
 
 Une fois lancée, l’application des modifications ne peut pas être interrompue. Elle bloque les commandes et affiche un message pendant son exécution. Ensuite, le résultat remplace l’image affichée, l’historique se vide et la visionneuse revient au mode d’affichage. En cas d’échec, la modification reste ouverte pour que l’utilisateur puisse réessayer.
 
-Par défaut, Appliquer met fin à la session de modification. Avec [`keepSession: true`](../reference/options#keepsession), la session survit : l’image source, la liste des opérations et l’aperçu sont conservés, et un nouveau clic sur Modifier reprend les mêmes modifications avec Annuler la dernière action et Rétablir intacts. Le `blob` exporté reste le résultat en pleine résolution. Jusqu’à la modification suivante, la vue affiche l’aperçu plutôt que le résultat. La barre d’outils est actualisée après l’application conservée pour correspondre au mode d’affichage, et la vue ajuste à nouveau l’image source à la fin de la session. Cela convient à un flux de relecture où chaque application envoie un résultat à l’application et où l’utilisateur veut affiner la même photo ensuite. Une application ultérieure part des modifications de la session, et non d’une nouvelle image.
+Définissez [`keepSession: true`](../reference/options#keepsession) pour modifier à nouveau la photo après Appliquer : Modifier reprend les mêmes modifications avec Annuler la dernière action et Rétablir au lieu de repartir de zéro, et le `blob` exporté reste le résultat en pleine résolution. La valeur `false` termine la session après Appliquer, et une application ultérieure repart des modifications de la session.
 
 ## Ce que reçoit votre code
 

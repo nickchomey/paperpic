@@ -47,7 +47,7 @@ Ob der Nutzer das Bild bearbeiten kann. Mit `false` ist es ein schreibgeschützt
 - **Typ:** `boolean`
 - **Standard:** `false`
 
-Ob Übernehmen die Bearbeitungssitzung behält. Standardmäßig beendet Übernehmen die Sitzung: Das Ergebnis ersetzt das angezeigte Bild, und der Verlauf wird geleert. Mit `true` bleiben Quellbild, Operationsliste und Vorschau erhalten. Ein erneutes Druck auf Bearbeiten setzt dieselben Änderungen mit Rückgängig und Wiederholen fort. Die gespeicherte Datei ist weiterhin das Ergebnis in voller Auflösung. Bis zur nächsten Änderung zeigt die Ansicht die Vorschau. Die Werkzeugleiste wird nach einem behaltenen Übernehmen aktualisiert, und die Ansicht passt das Quellbild an, wenn die Sitzung endet. [Bearbeitung](../guide/editing#apply) erklärt den Ablauf.
+Setze `keepSession: true`, um das Foto nach dem Übernehmen erneut zu bearbeiten: Bearbeiten setzt dieselben Änderungen mit Rückgängig und Wiederholen fort, statt von vorn zu beginnen, und das ausgegebene `blob` ist weiterhin das Ergebnis in voller Auflösung. Der Standardwert `false` beendet die Sitzung nach dem Übernehmen. [Bearbeitung](../guide/editing#apply) erklärt den Ablauf.
 
 ### `toolbar`
 
