@@ -61,8 +61,18 @@ async function dragTopLeftCorner(page: Page) {
 }
 
 async function applyAndResult(page: Page) {
+  // The result of an earlier Apply is still on screen while the next one runs.
+  // Wait for the new link, whose blob URL is revoked when the result is replaced.
+  const link = page.locator('.result a')
+  const previous = await link.count()
+    ? await link.getAttribute('href')
+    : null
   await bar(page, 'apply').click()
-  await expect(page.locator('.result')).toContainText('Applied', { timeout: 30_000 })
+  await page.waitForFunction((old) => {
+    const link = document.querySelector<HTMLAnchorElement>('.result a')
+    return link !== null && link.getAttribute('href') !== old
+  }, previous, { timeout: 30_000 })
+  await expect(page.locator('.result')).toContainText('Applied')
   return imageSize(page, (await page.locator('.result a').getAttribute('href'))!)
 }
 
